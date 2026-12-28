@@ -22,9 +22,27 @@
     <meta name="twitter:description"
         content="Browse, preview, and copy raw or CDN URLs from any public GitHub repo." />
     <!-- Plausible Analytics (self-hosted). data-domain must match the site name in your
-         Plausible dashboard; script is served from the plausible.thompsonblack.us instance. -->
+         Plausible dashboard; script is served from the plausible.tgwab.us instance.
+         It gets one page view, with the address cut at "?", because the rest names the
+         repo and the file being read, which can be private, and with only the name of
+         the site the visitor came from. -->
+    <script>
+        (function () {
+            var from = "";
+            try {
+                var ref = new URL(document.referrer);
+                if (ref.host !== location.host) from = ref.protocol + "//" + ref.host;
+            } catch (e) { /* no referrer */ }
+            // Plausible's script takes an address but no referrer; it reads this property.
+            Object.defineProperty(document, "referrer", { value: from });
+            window.plausible = window.plausible || function () {
+                (window.plausible.q = window.plausible.q || []).push(arguments);
+            };
+            window.plausible("pageview", { u: location.origin + location.pathname });
+        })();
+    </script>
     <script defer data-domain="michalaferber.github.io"
-        src="https://plausible.thompsonblack.us/js/script.js"></script>
+        src="https://plausible.tgwab.us/js/script.manual.js"></script>
     <style>
         :root {
             color-scheme: dark;
